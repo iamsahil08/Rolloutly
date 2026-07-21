@@ -33,15 +33,30 @@ class FeatureFlagManager {
   Map<String, FeatureConfig> _features = {};
 
   /// 2. Entrypoint to ingest and update server configurations
-  void updateConfig(String jsonString) {
+  void updateConfig(dynamic configData) {
     try {
-      final Map<String, dynamic> decoded = jsonDecode(jsonString);
-      final featuresMap = decoded['features'] as Map<String, dynamic>? ?? {};
+      final Map<String, dynamic> decoded;
+
+      if (configData is String) {
+        decoded = jsonDecode(configData) as Map<String, dynamic>;
+      } else if (configData is Map) {
+        decoded = Map<String, dynamic>.from(configData);
+      } else {
+        throw FormatException(
+          'Unsupported config payload type: ${configData.runtimeType}',
+        );
+      }
+
+      final featuresMap = decoded['features'];
+      if (featuresMap is! Map) {
+        _features = {};
+        return;
+      }
 
       _features = featuresMap.map(
         (key, value) => MapEntry(
-          key,
-          FeatureConfig.fromJson(value as Map<String, dynamic>),
+          key.toString(),
+          FeatureConfig.fromJson(Map<String, dynamic>.from(value as Map)),
         ),
       );
     } catch (e) {

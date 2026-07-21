@@ -1,6 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
+import 'package:rolloutly/core/constants/mock_configs.dart' as mock_configs;
 import 'package:rolloutly/core/services/feature_flag_manager.dart';
 
 void main() => runApp(const ExperimentApp());
@@ -31,13 +30,12 @@ class _ExperimentAppState extends State<ExperimentApp> {
   void initState() {
     super.initState();
     // Default load Production Configuration
-    _loadConfig(mockConfigProduction);
+    _loadConfig(mock_configs.mockConfigProduction);
   }
 
   void _loadConfig(String configJson) {
-    final Map<String, dynamic> parsed = jsonDecode(configJson);
     setState(() {
-      _flagManager.updateConfig(parsed);
+      _flagManager.updateConfig(configJson);
     });
   }
 
@@ -86,7 +84,9 @@ class _ExperimentAppState extends State<ExperimentApp> {
                             children: [
                               ElevatedButton(
                                 onPressed: () {
-                                  _loadConfig(mockConfigProduction);
+                                  _loadConfig(
+                                    mock_configs.mockConfigProduction,
+                                  );
                                   setState(
                                     () => _currentConfigName =
                                         'Production Config',
@@ -97,7 +97,7 @@ class _ExperimentAppState extends State<ExperimentApp> {
                               const SizedBox(width: 8),
                               ElevatedButton(
                                 onPressed: () {
-                                  _loadConfig(mockConfigQA);
+                                  _loadConfig(mock_configs.mockConfigQA);
                                   setState(
                                     () => _currentConfigName = 'QA Config',
                                   );
