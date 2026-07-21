@@ -1,0 +1,22 @@
+{
+  "features": [
+    {
+      "key": "chat",
+      "enabled": true,
+      "killSwitch": false,
+      "rollout": 30
+    },
+    {
+      "key": "ai",
+      "enabled": true,
+      "killSwitch": false,
+      "rollout": 100
+    },
+    {
+      "key": "dashboard",
+      "enabled": true,
+      "killSwitch": true,
+      "rollout": 100
+    }
+  ]
+}
